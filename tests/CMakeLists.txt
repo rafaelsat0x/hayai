@@ -1,0 +1,11 @@
+function(hayai_test name)
+    add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE hayai_core Qt6::Test)
+    add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+hayai_test(tst_keys)
+hayai_test(tst_msgpack)
+hayai_test(tst_nvimclient)
+hayai_test(tst_screen)
+hayai_test(tst_settings)
