@@ -2,15 +2,15 @@
 
 #include <QMainWindow>
 
-#include <functional>
-
 class EditorWidget;
+class QAction;
 class FileTree;
 class NvimClient;
 class QFileSystemModel;
 class Settings;
 
-// File tree on the left, nvim on the right, app-level key bindings from `keymap.*`.
+// Top bar above a splitter with the file tree on the left and nvim on the right.
+// App-level key bindings come from `keymap.*`.
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
@@ -23,7 +23,8 @@ protected:
 
 private:
     void openFile(const QString &path);
-    void bind(const QString &keys, const std::function<void()> &action);
+    // Creates a window-wide action for `keys`; the caller connects what it does.
+    QAction *bind(const QString &keys);
 
     NvimClient *m_nvim;
     QFileSystemModel *m_model;

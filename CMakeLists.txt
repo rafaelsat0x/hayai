@@ -27,6 +27,8 @@ add_executable(hayai
     src/ui/editorwidget.cpp
     src/ui/filetree.cpp
     src/ui/mainwindow.cpp
+    src/ui/theme.cpp
+    src/ui/topbar.cpp
 )
 target_link_libraries(hayai PRIVATE hayai_core Qt6::Widgets)
 

@@ -1,6 +1,7 @@
 #include "core/nvimclient.h"
 #include "core/settings.h"
 #include "ui/mainwindow.h"
+#include "ui/theme.h"
 
 #include <QApplication>
 #include <QDir>
@@ -13,6 +14,7 @@ int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
     QApplication::setApplicationName(QStringLiteral("Hayai"));
+    applyTheme(app);
 
     const QString settingsPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
         + QStringLiteral("/hayai/settings.json");

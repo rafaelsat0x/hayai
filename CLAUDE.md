@@ -42,7 +42,9 @@ src/core/       Qt Core only, no widgets. All logic lives here and is unit-teste
 src/ui/         Qt Widgets. Thin glue: wire core objects to widgets, paint, forward input.
   editorwidget  paints a Screen, sends keys to nvim
   filetree      QTreeView with vim keys (j/k/h/l)
-  mainwindow    splitter (tree | editor) + app-level key bindings
+  topbar        20px bar: file tree toggle (left), 24h clock (right)
+  mainwindow    top bar over a splitter (tree | editor) + app-level key bindings
+  theme         gruvbox dark palette + Iosevka for the Qt chrome (never the editor)
 src/main.cpp
 tests/          one QtTest executable per core unit: tst_<unit>.cpp
 ```
@@ -106,6 +108,13 @@ In the final summary, say what you removed or decided not to add.
 - All settings live in the one `settings.json` as flat dotted keys (`"editor.fontSize": 14`).
   Unknown keys and wrong types become warnings and are ignored. They never crash the app.
 
+### 6. Look
+
+- The Qt chrome uses the gruvbox dark palette (`ui/theme.h`) and Iosevka. The editor area is
+  nvim's: never restyle it from Qt, and don't apply the UI font to it.
+- Verify visual changes with a screenshot (render the window offscreen and `grab()` it), not by
+  guessing.
+
 ## Neovim protocol notes
 
 - RPC messages: request `[0, id, method, params]`, response `[1, id, error, result]`,
@@ -128,6 +137,7 @@ In the final summary, say what you removed or decided not to add.
 Milestone 1: skeleton (done when the app opens a folder and edits files)
 - [x] msgpack codec, RPC client, Screen model, key translation, settings loading
 - [x] Editor widget paints the grid; file tree opens files in nvim; `Alt+H/L/B` focus/toggle
+- [x] Gruvbox chrome, Iosevka UI font, top bar with tree toggle and clock
 
 Milestone 2: keyboard first
 - [ ] Define the "fork of vim keys" app layer with the user (leader key? modal tree? which keys?)
